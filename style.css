@@ -1,0 +1,343 @@
+:root {
+    --porcelain: #fdfcf9;
+    --emerald-950: #000000;
+    --emerald-900: #05241c;
+    --emerald-700: #047857;
+    --gold-light: #f6e6b4;
+    --gold-mid: #d4af37;
+    --ink: #0f2922;
+    --muted: #526861;
+    --ease: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    color: var(--ink);
+    background: #f8f7f4 radial-gradient(circle at 20% 20%, rgba(212, 175, 55, 0.08), transparent 50%);
+}
+
+.border-shell {
+    width: 100%;
+    max-width: 780px;
+    padding: 1.5px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, rgba(246, 230, 180, 0.85), rgba(168, 127, 36, 0.5) 45%, rgba(6, 78, 59, 0.28));
+    box-shadow: 0 24px 56px -20px rgba(2, 44, 34, 0.26);
+}
+
+.auth-card {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    background: var(--porcelain);
+    border-radius: 20.5px;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+/* Diagonal curtains: reversed delays sequence cover-then-reveal */
+.curved-shape,
+.curved-shape2 {
+    position: absolute;
+    width: 880px;
+    pointer-events: none;
+}
+
+.curved-shape {
+    right: -10px;
+    top: -10px;
+    height: 600px;
+    background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900) 58%, #065f46);
+    border-bottom: 1.5px solid var(--gold-light);
+    transform-origin: bottom right;
+    transform: rotate(10deg) skewY(40deg);
+    transition: transform 0.9s var(--ease) 0.3s;
+    z-index: 2;
+}
+
+.auth-card.active .curved-shape {
+    transform: rotate(0deg) skewY(0deg);
+    transition-delay: 0.1s;
+}
+
+.curved-shape2 {
+    left: 185px;
+    top: 100%;
+    height: 660px;
+    background: var(--porcelain);
+    border-top: 1.5px solid transparent;
+    transform-origin: bottom left;
+    transform: rotate(0deg) skewY(0deg);
+    transition: transform 0.9s var(--ease) 0.1s, border-color 0.3s ease;
+    z-index: 3;
+}
+
+.auth-card.active .curved-shape2 {
+    border-top-color: var(--gold-light);
+    transform: rotate(-11deg) skewY(-41deg);
+    transition-delay: 0.3s;
+}
+
+.form-box,
+.info-content {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: opacity 0.45s ease, transform 0.55s var(--ease);
+}
+
+.form-box {
+    width: 50%;
+    z-index: 5;
+}
+
+.form-box.login {
+    left: 0;
+    padding: 0 48px 0 42px;
+    transition-delay: 0.35s;
+}
+
+.auth-card.active .form-box.login {
+    opacity: 0;
+    transform: translateX(-32px);
+    pointer-events: none;
+    transition-delay: 0s;
+}
+
+.form-box.register {
+    right: 0;
+    padding: 0 42px 0 52px;
+    opacity: 0;
+    transform: translateX(32px);
+    pointer-events: none;
+}
+
+.auth-card.active .form-box.register {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: auto;
+    transition-delay: 0.35s;
+}
+
+.form-title {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--emerald-950);
+    margin-bottom: 18px;
+}
+
+.input-box {
+    position: relative;
+    height: 48px;
+    margin-top: 16px;
+}
+
+.input-box input {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-bottom: 1.5px solid rgba(6, 78, 59, 0.24);
+    padding: 14px 0 4px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink);
+    transition: border-color 0.3s ease;
+}
+
+/* Uses :not(:placeholder-shown) with placeholder=" " so invalid text keeps label floated */
+.input-box input:focus,
+.input-box input:not(:placeholder-shown) {
+    border-bottom-color: var(--emerald-700);
+}
+
+.input-box label {
+    position: absolute;
+    top: 54%;
+    left: 0;
+    transform: translateY(-50%);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    pointer-events: none;
+    transition: top 0.25s ease, font-size 0.25s ease, color 0.25s ease;
+}
+
+.input-box input:focus~label,
+.input-box input:not(:placeholder-shown)~label {
+    top: 4px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--emerald-700);
+}
+
+.btn-submit {
+    width: 100%;
+    height: 44px;
+    margin-top: 24px;
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--emerald-950), var(--emerald-900) 60%, #065f46);
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-1px);
+    border-color: var(--gold-light);
+}
+
+.switch-row {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--muted);
+}
+
+.switch-btn {
+    background: none;
+    border: none;
+    margin-left: 4px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--emerald-700);
+    cursor: pointer;
+}
+
+.switch-btn:focus-visible,
+.btn-submit:focus-visible {
+    outline: 2px solid var(--gold-mid);
+    outline-offset: 2px;
+}
+
+.info-content {
+    width: 44%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.info-content.login {
+    right: 0;
+    text-align: right;
+    align-items: flex-end;
+    padding: 0 38px 80px 72px;
+    transition-delay: 0.35s;
+}
+
+.auth-card.active .info-content.login {
+    opacity: 0;
+    transform: translateX(32px);
+    transition-delay: 0s;
+}
+
+.info-content.register {
+    left: 0;
+    text-align: left;
+    align-items: flex-start;
+    padding: 0 72px 80px 38px;
+    opacity: 0;
+    transform: translateX(-32px);
+}
+
+.auth-card.active .info-content.register {
+    opacity: 1;
+    transform: translateX(0);
+    transition-delay: 0.35s;
+}
+
+.gold-heading {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.12;
+    background: linear-gradient(135deg, #fbf0ce, #e1bd5c 50%, #b98e2c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+.gold-heading em {
+    font-style: italic;
+    font-weight: 600;
+}
+
+.info-copy {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(248, 247, 244, 0.88);
+    max-width: 210px;
+}
+
+@media (max-width: 720px) {
+    .auth-card {
+        height: auto;
+        min-height: 440px;
+    }
+
+    .curved-shape,
+    .curved-shape2,
+    .info-content {
+        display: none;
+    }
+
+    .form-box {
+        width: 100%;
+        padding: 38px 26px 32px !important;
+        transition-delay: 0s !important;
+    }
+
+    /* Active panel becomes position: relative so card height adapts on mobile */
+    .form-box.login {
+        position: relative;
+        height: auto;
+    }
+
+    .auth-card.active .form-box.login,
+    .form-box.register {
+        position: absolute;
+        inset: 0;
+        visibility: hidden;
+    }
+
+    .auth-card.active .form-box.register {
+        position: relative;
+        height: auto;
+        visibility: visible;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .curved-shape,
+    .curved-shape2,
+    .form-box,
+    .info-content {
+        transition-duration: 0.01ms !important;
+        transition-delay: 0ms !important;
+    }
+}

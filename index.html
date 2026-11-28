@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <div class="border-shell">
+        <main class="auth-card" id="authCard">
+            <div class="curved-shape" aria-hidden="true"></div>
+            <div class="curved-shape2" aria-hidden="true"></div>
+
+            <section class="form-box login" aria-label="Sign in">
+                <h1 class="form-title">Sign In</h1>
+                <form id="loginForm">
+                    <div class="input-box">
+                        <input type="text" id="loginUsername" name="username" placeholder=" " required
+                            autocomplete="username" />
+                        <label for="loginUsername">Username</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="loginPassword" name="password" placeholder=" " required
+                            autocomplete="current-password" />
+                        <label for="loginPassword">Password</label>
+                    </div>
+                    <button type="submit" class="btn-submit">Sign In</button>
+                    <p class="switch-row">
+                        Don't have an account?
+                        <button type="button" class="switch-btn" id="toRegister">Sign Up</button>
+                    </p>
+                </form>
+            </section>
+
+            <aside class="info-content login" aria-hidden="false">
+                <h2 class="gold-heading">Welcome<br /><em>Back!</em></h2>
+                <p class="info-copy">Sign in to pick up right where you left off.</p>
+            </aside>
+
+            <section class="form-box register" aria-label="Create account" inert>
+                <h1 class="form-title">Register</h1>
+                <form id="registerForm">
+                    <div class="input-box">
+                        <input type="text" id="regUsername" name="username" placeholder=" " required
+                            autocomplete="username" />
+                        <label for="regUsername">Username</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="email" id="regEmail" name="email" placeholder=" " required autocomplete="email" />
+                        <label for="regEmail">Email</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="password" id="regPassword" name="password" placeholder=" " required
+                            autocomplete="new-password" />
+                        <label for="regPassword">Password</label>
+                    </div>
+                    <button type="submit" class="btn-submit">Register</button>
+                    <p class="switch-row">
+                        Already have an account?
+                        <button type="button" class="switch-btn" id="toLogin">Sign In</button>
+                    </p>
+                </form>
+            </section>
+
+            <aside class="info-content register" aria-hidden="true">
+                <h2 class="gold-heading"><em>Welcome!</em></h2>
+                <p class="info-copy">Create your account in seconds.</p>
+            </aside>
+        </main>
+    </div>
+</body>
+</html>
