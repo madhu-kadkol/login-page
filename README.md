@@ -11,15 +11,10 @@ A luxury, responsive sliding authentication card featuring custom diagonal curve
 
 ---
 
-## 🎥 Video & Preview
-
-<!-- Replace the video/gif link below with your screen recording or hosted demo video -->
-https://github.com/user-attachments/assets/demo-preview.mp4
-
-> 💡 **Tip**: You can drag and drop your recorded `.mp4`, `.webm`, or `.gif` file directly into this README on GitHub to embed an interactive preview video.
+## 🎥 Video & Live Preview
 
 <div align="center">
-  <img src="https://via.placeholder.com/800x450/022c22/f6e6b4?text=Emerald+%26+Gold+Auth+Card+Preview" alt="Auth Card Preview" width="100%" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.3);" />
+  <img src="assets/demo.gif" alt="Emerald & Gold Animated Auth Card Live Demo" width="100%" style="border-radius: 14px; box-shadow: 0 16px 40px rgba(2, 44, 34, 0.25);" />
 </div>
 
 ---
@@ -39,7 +34,7 @@ https://github.com/user-attachments/assets/demo-preview.mp4
 ### 1. Clone the repository
 ```bash
 git clone https://github.com/madhu-kadkol/login-page.git
-cd INSTA
+cd login-page
 ```
 
 ### 2. Run Locally
