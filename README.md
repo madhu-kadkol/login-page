@@ -6,7 +6,7 @@ A luxury, responsive sliding authentication card featuring custom diagonal curve
 
 ## 🌐 Live Demo
 
-🔗 **[View Live Demo](https://madhu-kadkol.github.io/INSTA/)** *(Deployable via GitHub Pages)*  
+🔗 **[View Live Demo](https://madhu-kadkol.github.io/login-page/)** *(Deployable via GitHub Pages)*  
 📍 **Localhost**: `http://localhost:8080`
 
 ---
@@ -38,7 +38,7 @@ https://github.com/user-attachments/assets/demo-preview.mp4
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/madhu-kadkol/INSTA.git
+git clone https://github.com/madhu-kadkol/login-page.git
 cd INSTA
 ```
 
